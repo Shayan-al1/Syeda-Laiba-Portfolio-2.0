@@ -1,0 +1,39 @@
+:root {
+  color-scheme: light;
+  --lilac: #d9d5f2;   /* hero + closing ground */
+  --plum: #2b0f2e;    /* ink on light grounds, and the deepest ground */
+  --calico: #efe9dc;  /* undyed cloth: toile, draping */
+  --thread: #e0273f;  /* the one accent: red tape line / sewing thread */
+  --sky: #b9c8f0;     /* petal blue from Moth's Wings */
+  --petal: #f0a9c4;   /* petal pink from Embroidered Velvet */
+  --moss: #0c4a46;    /* deep green ground from the Winged gown */
+  --display: 'Playfair Variable', 'Playfair', Didot, 'Bodoni MT', Georgia, serif;
+  --sans: 'Hanken Grotesk Variable', 'Hanken Grotesk', system-ui, sans-serif;
+  --gutter: clamp(1rem, 4vw, 4rem);
+  --ease: cubic-bezier(.2, .8, .2, 1);
+}
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+/* every size is in rem, so the whole page grows in proportion on screens larger than 1920 x 1080 */
+html { font-size: max(100%, min(.8333vw, 1.4815vh)); background: var(--plum); -webkit-text-size-adjust: 100%; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: clip; }
+body { margin: 0; min-width: 280px; background: var(--lilac); color: var(--plum); font: 400 1.0625rem/1.55 var(--sans); overflow-x: clip; -webkit-font-smoothing: antialiased; }
+img, canvas, video, svg { display: block; max-width: 100%; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--thread); outline-offset: .25rem; }
+::selection { background: var(--thread); color: #fff; }
+.display { font-family: var(--display); font-weight: 400; font-optical-sizing: auto; line-height: .92; letter-spacing: -.025em; text-wrap: balance; }
+.h2 { font-size: clamp(2.75rem, 7.4vw, 7.5rem); }
+.h3 { font-size: clamp(1.6rem, 2.6vw, 2.5rem); line-height: 1.05; letter-spacing: -.015em; }
+.lede { font-size: clamp(1.05rem, 1.35vw, 1.3rem); line-height: 1.5; max-width: 44ch; text-wrap: pretty; }
+.small { font-size: .875rem; line-height: 1.45; }
+.sec { position: relative; padding: clamp(5.5rem, 13vw, 12.5rem) var(--gutter); }
+.pill { display: inline-flex; align-items: center; justify-content: center; gap: .6em; min-height: 3rem; padding: 0 1.5em; border-radius: 99px; border: 1.5px solid currentColor; font-weight: 550; text-decoration: none; white-space: nowrap; transition: background .3s, color .3s; }
+@media (hover: hover) { .pill:hover { background: var(--thread); border-color: var(--thread); color: #fff; } }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: fixed; z-index: 200; left: 1rem; top: -5rem; background: var(--plum); color: #fff; padding: .75rem 1.125rem; } .skip:focus { top: 1rem; }
+main { overflow-x: clip; }

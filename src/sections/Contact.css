@@ -1,0 +1,35 @@
+/* no background: the moth canvas is behind. Empty space lets the pointer through to it. */
+.contact { position: relative; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: 48vh var(--gutter) clamp(1.25rem, 2.4vw, 2.25rem); padding-top: 48svh; color: var(--plum); pointer-events: none; overflow: clip; }
+.contact a, .contact button { pointer-events: auto; }
+.contact-title { font-size: min(14vw, 27vh); line-height: .9; margin-left: -.03em; white-space: nowrap; }
+.contact-word-mask { padding: .06em .05em; margin: -.06em -.05em; }
+.contact-email { display: inline-block; font-size: clamp(1.6rem, 5.6vw, 6.5rem); line-height: 1; margin-top: .3em; min-height: 3rem; padding: .08em 0 .16em; text-decoration: none; white-space: nowrap; }
+.contact-email span { display: inline-block; padding-bottom: .1em; background: repeating-linear-gradient(90deg, var(--thread) 0 .26em, transparent .26em .38em) 0 100% / 100% max(2px, .035em) no-repeat; transition: background-size .6s var(--ease); }
+@media (hover: hover) { .contact-email:hover span { background-size: 0 max(2px, .035em); background-position: 100% 100%; } }
+.contact-note { position: relative; min-height: 1.6em; margin-top: .25rem; }
+.contact-note span { transition: opacity .2s; } .contact-note .is-off { opacity: 0; }
+.contact-note strong { position: absolute; left: 0; top: 0; font-weight: 650; }
+.contact-note strong:not(:empty) { padding: 0 .8em; background: var(--thread); color: #fff; border-radius: 99px; }
+.contact-foot { width: 100%; display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 1.25rem 2rem; margin-top: clamp(1.25rem, 3vw, 2.75rem); }
+.contact-ways { display: flex; flex-wrap: wrap; gap: 0 1.75rem; }
+.contact-ways a { display: inline-flex; align-items: center; min-height: 3rem; font-size: 1.1rem; font-weight: 550; text-underline-offset: .3125rem; }
+.contact-sign { line-height: 1.4; text-align: center; }
+.contact-foot .pill { justify-self: end; }
+@media (max-width: 699px) {
+  .contact-title { font-size: min(22vw, 17vh); white-space: normal; max-width: 4.6em; }
+  .contact-email { font-size: clamp(1.6rem, 8.2vw, 3.4rem); }
+  .contact-foot { grid-template-columns: 1fr auto; }
+  .contact-ways { grid-column: 1 / -1; }
+  .contact-sign { text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) { .contact-email span, .contact-note span { transition: none; } }
+.contact-email, .contact-ways { font-variant-numeric: lining-nums; font-feature-settings: 'lnum' 1; }
+/* phones held sideways: the moth stands to the right of the words, everything fits one screen */
+@media (max-height: 520px) and (min-aspect-ratio: 11/9) {
+  .contact { padding-top: 1.5rem; }
+  .contact-title { font-size: min(10vw, 19vh); white-space: nowrap; max-width: none; }
+  .contact-email { font-size: min(4.6vw, 2.4rem); min-height: 2.75rem; }
+  .contact-foot { grid-template-columns: 1fr auto; margin-top: .5rem; }
+  .contact-ways { grid-column: auto; } .contact-sign { display: none; }
+}
+@media (max-width: 359px) { .contact-sign { font-size: .9rem; white-space: nowrap; } .contact-foot { gap: 1rem .75rem; } }

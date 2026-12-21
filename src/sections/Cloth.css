@@ -1,0 +1,67 @@
+/* Phones and tablets: name, cloth over its lower edge, swatches in a scroller, then the words */
+.cloth {
+  --ch: clamp(17rem, 60svh, 125vw);
+  --cw: calc(var(--ch) * .68);
+  --type: min(22vw, 17svh);
+  position: relative; isolation: isolate; overflow: clip;
+  color: var(--ink); transition: color .45s;
+  padding: clamp(4rem, 12vw, 6.875rem) 0;
+}
+.cloth :focus-visible { outline-color: currentColor; }
+.cloth__flood { position: absolute; inset: 0; z-index: -1; visibility: hidden; will-change: clip-path; }
+
+.cloth__name { position: relative; z-index: 1; padding: 0 var(--gutter); font-size: var(--type); line-height: .9; white-space: nowrap; user-select: none; -webkit-user-select: none; }
+.cloth__mask { display: block; overflow: clip; padding: .08em .08em .26em; margin: -.08em -.08em -.26em; }
+.cloth__mask + .cloth__mask { text-align: right; }
+.cloth__word { display: inline-block; will-change: transform; }
+
+.cloth__box { position: relative; width: var(--cw); height: var(--ch); margin: calc(var(--type) * -.28) auto 0; }
+.cloth__canvas { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+.cloth__canvas[hidden] { display: none; }
+.cloth__canvas[data-cursor='over'] { cursor: grab; }
+.cloth__canvas[data-cursor='held'] { cursor: grabbing; }
+.cloth__flat { position: relative; z-index: 2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 90%; }
+
+.cloth__hint { position: absolute; z-index: 3; left: 50%; width: max-content; margin-top: calc(var(--ch) * -.45); pointer-events: none; }
+.cloth__hint span { display: block; margin-left: -50%; margin-right: 50%; padding: .5em 1.1em; border-radius: 99px; background: var(--ink); color: var(--ground); font-size: .9375rem; font-weight: 550; white-space: nowrap; }
+
+.cloth__picker { position: relative; z-index: 3; margin: 1.625rem 0 0; padding: 0; border: 0; }
+.cloth__row { display: flex; gap: .375rem; overflow-x: auto; overscroll-behavior-x: contain; padding: .75rem calc(var(--gutter) - .5rem); scrollbar-width: none; }
+.cloth__row::-webkit-scrollbar { display: none; }
+.cloth__opt { position: relative; flex: none; display: flex; flex-direction: column; align-items: center; gap: .5rem; width: 6.5rem; padding: .5rem .25rem; cursor: pointer; text-align: center; border-radius: .375rem; }
+.cloth__opt input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.cloth__opt:has(:focus-visible) { outline: 3px solid currentColor; outline-offset: -1px; }
+.cloth__swatch { display: block; flex: none; }
+.cloth__swatch > span { display: block; width: 3.5rem; height: 4.125rem; clip-path: var(--pinked); transition: transform .5s var(--ease); }
+.cloth__label { font-size: .875rem; line-height: 1.25; text-decoration: underline transparent 1.5px; text-underline-offset: .3em; transition: text-decoration-color .3s; }
+@media (hover: hover) {
+  .cloth__opt:hover .cloth__swatch > span { transform: rotate(4deg) scale(1.08); }
+}
+.cloth__opt input:checked ~ .cloth__swatch > span { transform: rotate(-7deg) scale(1.16); }
+.cloth__opt input:checked ~ .cloth__label { font-weight: 650; text-decoration-color: currentColor; }
+
+.cloth__info { position: relative; z-index: 3; padding: 1.375rem var(--gutter) 0; }
+.cloth__words { min-height: 8.875rem; }
+.cloth__line { margin-top: .7em; max-width: 34ch; }
+.cloth__acts { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.375rem; margin-top: 1.375rem; }
+.cloth__shake { min-height: 3rem; font-weight: 550; text-decoration: underline 1.5px; text-underline-offset: .32em; }
+@media (hover: hover) {
+  .cloth .pill:hover { background: var(--ink); border-color: var(--ink); color: var(--ground); }
+  .cloth__shake:hover { text-decoration-thickness: 3px; }
+}
+
+/* Wide: the cloth hangs right of centre and the second word runs in behind it */
+@media (min-width: 1200px) {
+  .cloth { --ch: min(86svh, 62vw); --cx: 58%; --type: min(12vw, 27svh); min-height: max(112svh, 45rem); padding: 0; }
+  .cloth__box { position: absolute; left: var(--cx); top: 10svh; margin: 0 0 0 calc(var(--cw) / -2); }
+  .cloth__name { position: absolute; left: 0; top: 11svh; width: calc(var(--cx) - var(--cw) * .38 + .2vw); padding: 0 0 0 var(--gutter); }
+  .cloth__hint { left: var(--cx); top: calc(10svh + var(--ch) * .56); margin: 0; }
+  .cloth__info { position: absolute; left: 0; bottom: clamp(2.75rem, 8svh, 6rem); width: calc(var(--cx) - var(--cw) * .42 - 1.5rem); max-width: 31.25rem; padding: 0 0 0 var(--gutter); }
+  .cloth__words { min-height: 0; }
+  .cloth__picker { position: absolute; right: var(--gutter); top: 50%; margin: 0; transform: translateY(-50%); }
+  .cloth__row { flex-direction: column; gap: .25rem; overflow: visible; padding: 0; }
+  .cloth__opt { flex-direction: row; gap: .875rem; width: 11rem; padding: .3125rem .375rem; text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cloth, .cloth__swatch > span { transition: none; }
+}

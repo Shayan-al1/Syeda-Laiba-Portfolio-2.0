@@ -1,0 +1,24 @@
+.hero { height: 100svh; min-height: 17.5rem; }
+.hero-back { position: absolute; inset: 0; z-index: 1; font-size: min(18.2vw, 40svh); letter-spacing: -.045em; line-height: .8; }
+.hero-line { position: absolute; white-space: nowrap; padding: .12em .04em .24em; overflow: clip; }
+.hero-word { display: inline-block; }
+.hero-a { left: calc(var(--gutter) * .55); top: clamp(4rem, 9svh, 6.875rem); }
+.hero-b { right: calc(var(--gutter) * .7); bottom: 1svh; }
+.hero-front { position: absolute; z-index: 3; left: var(--gutter); bottom: clamp(1.5rem, 5svh, 3.5rem); display: grid; gap: 1.25rem; justify-items: start; max-width: min(18.5rem, max(23vw, 10.5rem)); }
+@media (max-aspect-ratio: 99/100) {
+  .hero-back { font-size: min(30vw, 13.5svh); }
+  .hero-a { top: 4.5rem; display: grid; }
+  .hero-b { left: calc(var(--gutter) * .55); right: auto; top: calc(4.5rem + 1.6em); bottom: auto; }
+  .hero-front { max-width: 18.5rem; right: var(--gutter); bottom: 1.5rem; gap: .875rem; }
+  .hero-front .lede { font-size: 1rem; }
+  .hero-edu { display: none; }
+}
+/* phones held sideways */
+@media (max-height: 520px) and (min-aspect-ratio: 99/100) {
+  .hero-back { font-size: min(18.2vw, 30svh); }
+  .hero-a { top: 3.25rem; }
+  .hero-front { max-width: 28vw; gap: .625rem; bottom: 1rem; }
+  .hero-front .lede { font-size: .9rem; line-height: 1.35; }
+  .hero-front .pill { min-height: 2.75rem; padding: 0 1.1em; font-size: .95rem; }
+  .hero-edu { display: none; }
+}

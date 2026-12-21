@@ -1,0 +1,5 @@
+/* stack: grounds 0, giant words 1, scales 2, everything else 3 */
+.scales { position: fixed; inset: 0; height: 100lvh; z-index: 2; pointer-events: none; }
+.scales canvas { width: 100%; height: 100%; }
+main > section { position: relative; z-index: 3; }
+main > section.hero, main > section.looks:not(.looks-flat) { z-index: auto; }

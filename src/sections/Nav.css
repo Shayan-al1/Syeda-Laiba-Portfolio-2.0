@@ -1,0 +1,39 @@
+.nav { position: fixed; inset: 0 0 auto; z-index: 60; pointer-events: none; }
+.nav-bar { --nav-ink: var(--plum); --nav-ground: transparent; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: 4.5rem; padding: .5rem var(--gutter) 0; color: var(--nav-ink); background: var(--nav-ground); pointer-events: auto; transition: transform .55s var(--ease), color .3s, background-color .3s; }
+.nav.is-away .nav-bar { transform: translateY(-105%); }
+.nav.is-away:has(:focus-visible) .nav-bar { transform: none; }
+.nav-bar :focus-visible, .nav-sheet :focus-visible { outline-color: currentColor; outline-offset: 2px; }
+.nav-name { font-family: var(--display); font-size: 1.3rem; letter-spacing: -.01em; text-decoration: none; white-space: nowrap; display: inline-flex; align-items: center; min-height: 3rem; }
+.nav-links { display: flex; gap: clamp(1.125rem, 2.2vw, 2.25rem); }
+.nav-links a { position: relative; display: inline-flex; align-items: center; min-height: 3rem; font-size: 1rem; font-weight: 520; text-decoration: none; }
+.nav-links a::after { content: ''; position: absolute; left: 0; right: 0; bottom: .625rem; height: 2px; background: repeating-linear-gradient(90deg, currentColor 0 .4375rem, transparent .4375rem .6875rem); clip-path: inset(0 100% 0 0); transition: clip-path .45s var(--ease); }
+.nav-links a[aria-current]::after { clip-path: inset(0); }
+@media (hover: hover) { .nav-links a:hover::after { clip-path: inset(0); } }
+.nav-menu { min-height: 3rem; min-width: 3rem; font-weight: 600; font-size: 1.05rem; display: none; text-align: right; }
+.nav-progress { position: absolute; inset: 0 0 auto; height: 10px; overflow: hidden; }
+.nav-thread { position: absolute; left: 0; right: 0; top: 4px; height: 2px; background: var(--thread); transform: scaleX(0); transform-origin: 0 50%; }
+.nav-needle { position: absolute; left: 0; top: 1px; fill: var(--thread); }
+.nav-sheet { position: fixed; inset: 0; z-index: 70; display: flex; flex-direction: column; padding: .5rem var(--gutter) 1rem; background: var(--thread); color: #fff; clip-path: inset(0 0 100% 0); visibility: hidden; transition: visibility 0s .55s; overflow: hidden auto; overscroll-behavior: contain; }
+.nav-sheet.is-open { visibility: visible; transition: none; }
+.nav-sheet-top { display: flex; justify-content: space-between; align-items: center; min-height: 4rem; flex: none; }
+.nav-sheet .nav-menu { display: block; }
+.nav-giants { margin: auto 0; flex: none; }
+.nav-giant { display: flex; align-items: center; min-height: 2.75rem; font-size: min(17vw, 8.6vh); line-height: 1.1; padding: 0 .06em; margin-left: -.06em; overflow: hidden; text-decoration: none; }
+.nav-giant:focus-visible { outline-offset: -3px; }
+.nav-giant > span { display: block; transform-origin: 0 100%; padding-bottom: .08em; }
+.nav-stitch { width: 100%; height: 2rem; flex: none; }
+.nav-mail { display: inline-flex; align-items: center; min-height: 3rem; flex: none; align-self: flex-start; font-size: 1.1rem; font-weight: 550; text-underline-offset: .3125rem; }
+.nav-cv, .nav-links a.nav-cv { display: inline-flex; align-items: center; min-height: 2.75rem; align-self: center; padding: 0 1.125rem; border: 1.5px solid currentColor; border-radius: 99px; font-size: 1rem; font-weight: 600; text-decoration: none; white-space: nowrap; transition: background .25s, color .25s, border-color .25s; }
+.nav-links a.nav-cv::after { content: none; }
+.nav-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .375rem 1.25rem; flex: none; }
+@media (hover: hover) { .nav-links a.nav-cv:hover { background: var(--thread); border-color: var(--thread); color: #fff; } .nav-sheet .nav-cv:hover { background: #fff; border-color: #fff; color: var(--thread); } }
+@media (max-width: 899px) { .nav-links { display: none; } .nav-menu { display: block; } }
+@media (min-width: 900px) { .nav-sheet { display: none; } }
+@media (prefers-reduced-motion: reduce) { .nav-bar, .nav-links a::after { transition: none; } .nav-sheet { transition: none; clip-path: none; } }
+@media (max-width: 359px) { .nav-mail { font-size: .95rem; } .nav-foot { gap: .375rem .625rem; } .nav-foot .nav-cv { padding: 0 .75rem; font-size: .9rem; } }
+/* phones held sideways: two columns, so the address and the CV stay in view */
+@media (max-height: 520px) and (min-aspect-ratio: 11/9) {
+  .nav-giants { display: grid; grid-template-columns: repeat(2, max-content); grid-auto-flow: column; grid-template-rows: repeat(4, auto); column-gap: 12vw; }
+  .nav-giant { font-size: min(7vw, 11.5vh); }
+  .nav-stitch { height: 1.25rem; }
+}

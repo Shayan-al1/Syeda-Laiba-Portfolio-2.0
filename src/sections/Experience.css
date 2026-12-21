@@ -1,0 +1,25 @@
+.experience { position: relative; background: var(--petal); color: var(--plum); padding: clamp(1.5rem, 4vw, 4rem) 0 clamp(6.875rem, 13vw, 12.5rem); overflow: clip; }
+.experience-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.75rem; padding: 0 var(--gutter); margin-bottom: clamp(1.75rem, 4vw, 3.5rem); }
+.experience-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.experience-stage { position: relative; }
+.experience-stage > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 3; }
+.experience-thread { fill: none; stroke: var(--thread); stroke-width: 3; }
+.experience-string { fill: none; stroke: var(--thread); stroke-width: 1.75; }
+.experience-knot { fill: var(--thread); }
+.experience-rail { display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, 1.22fr) minmax(0, 1.14fr) minmax(0, 1fr); gap: 0 clamp(1.25rem, 2.4vw, 2.75rem); align-items: start; padding: 0 var(--gutter); }
+.experience-rail > li { padding-top: 10rem; }
+.experience-tag { --ground: var(--calico); --ink: var(--plum); position: relative; width: 100%; max-width: 26.25rem; margin: 0 auto; padding: 4.875rem clamp(1.375rem, 1.9vw, 2.125rem) 2.625rem; background: var(--ground); color: var(--ink); font-size: 1rem; line-height: 1.45; transform-origin: 50% 1.5rem; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; will-change: transform;
+  /* a real punched hole: the pink shows through */
+  -webkit-mask: radial-gradient(circle at 50% 1.5rem, transparent .5312rem, #000 .5938rem); mask: radial-gradient(circle at 50% 1.5rem, transparent .5312rem, #000 .5938rem); }
+.experience-tag::before { content: ''; position: absolute; left: calc(50% - 1rem); top: .5rem; width: 2rem; height: 2rem; border-radius: 50%; border: .375rem solid var(--ink); opacity: .85; }
+.is-held .experience-tag { cursor: grabbing; z-index: 2; }
+.experience-tag h3 { font-size: clamp(1.7rem, 2.15vw, 2.5rem); line-height: 1.04; margin-bottom: .5em; overflow-wrap: break-word; }
+.experience-role { font-weight: 650; }
+.experience-tag ul { margin-top: 1.1em; padding-top: 1.1em; border-top: 1.5px dashed currentColor; display: grid; gap: .6em; }
+.experience-current { display: inline-block; margin-top: 1.1em; padding: .3em .9em; border: 1.5px solid currentColor; border-radius: 99px; font-weight: 600; }
+.experience-tag-0 { --ground: var(--thread); --ink: #fff; clip-path: polygon(0 2.5rem, 2.5rem 0, calc(100% - 2.5rem) 0, 100% 2.5rem, 100% 100%, 0 100%); }
+.experience-tag-1 { clip-path: polygon(0 3.875rem, calc(50% - 2.875rem) 0, calc(50% + 2.875rem) 0, 100% 3.875rem, 100% 100%, 0 100%); padding-top: 5.375rem; }
+.experience-tag-2 { --ground: var(--plum); --ink: var(--calico); clip-path: inset(0 round 9.375rem 9.375rem .375rem .375rem); padding-top: 6.5rem; }
+.experience-tag-3 { --ground: var(--sky); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 1.625rem), 0 100%); padding-bottom: 4rem; }
+@media (max-width: 1099px) { .experience-rail { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 679px) { .experience-rail { grid-template-columns: minmax(0, 1fr); } .experience-tag { width: 92%; max-width: 23.75rem; } .experience-tag h3 { font-size: 1.85rem; } }

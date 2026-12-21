@@ -1,0 +1,29 @@
+.looks { height: 760svh; margin-bottom: -100svh; }
+.looks-grounds, .looks-grounds > div { position: fixed; inset: 0; height: 100lvh; z-index: 0; pointer-events: none; }
+.looks-layer { position: absolute; inset: 0; pointer-events: none; }
+.looks-back { z-index: 1; } .looks-front { z-index: 3; }
+.looks-stick { position: sticky; top: 0; height: 100svh; overflow: clip; }
+.looks-w { position: absolute; inset: 0; font-size: 14.5vw; letter-spacing: -.045em; line-height: 1; }
+.looks-long { font-size: 8.8vw; }
+.looks-w > span { position: absolute; overflow: clip; padding: .1em .18em .24em .06em; margin-right: -.12em; /* room for the overhanging f */ white-space: nowrap; }
+.looks-in { display: inline-block; }
+.looks-a { left: calc(var(--gutter) * .5); top: 12svh; }
+.looks-b { right: calc(var(--gutter) * .5); bottom: 10svh; }
+.looks-f { position: absolute; left: var(--gutter); bottom: clamp(1.75rem, 6svh, 4rem); display: grid; gap: 1.25rem; justify-items: start; max-width: min(19rem, 32vw); }
+.looks-f > * { pointer-events: auto; }
+.looks-flat { height: auto; margin: 0; }
+.looks-flat article { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 5vw; padding: 8vh var(--gutter); }
+.looks-flat img { height: min(80vh, 56.25rem); width: auto; margin: auto; object-fit: contain; }
+.looks-flat article div { display: grid; gap: 1.5rem; justify-items: start; }
+@media (max-aspect-ratio: 99/100) {
+  .looks-w, .looks-long { font-size: min(16.5vw, 9svh); }
+  .looks-a, .looks-b, .looks-long .looks-a { left: .625rem; right: auto; top: 3.625rem; bottom: auto; } .looks-b { top: calc(3.625rem + .94em); }
+  .looks-f { right: var(--gutter); bottom: 1.25rem; max-width: none; gap: .75rem; } .looks-f .lede { font-size: 1rem; }
+}
+@media (max-width: 767px) { .looks-flat article { grid-template-columns: 1fr; } .looks-flat img { height: 60vh; } }
+@media (max-height: 520px) and (min-aspect-ratio: 99/100) {
+  .looks-a { top: 2.75rem; }
+  .looks-f { max-width: 30vw; gap: .625rem; bottom: 1rem; } .looks-f .lede { font-size: .9rem; line-height: 1.35; }
+  .looks-f .pill { min-height: 2.75rem; padding: 0 1.1em; font-size: .95rem; }
+}
+@media (min-aspect-ratio: 99/100) and (max-aspect-ratio: 6/5) { .looks-f { max-width: 26vw; } }

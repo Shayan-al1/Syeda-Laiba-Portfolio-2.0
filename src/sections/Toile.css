@@ -1,0 +1,184 @@
+.toile { position: relative; background: var(--calico); color: var(--plum); }
+.toile__track { height: 380svh; }
+.toile__stage {
+  --fh: min(80svh, 50vw); --title: min(8.4vw, 15.5svh); --name: min(5.6vw, 11.5svh);
+  position: sticky; top: 0; height: 100svh; overflow: clip; isolation: isolate;
+  display: grid; grid-template: "head frame rackb" auto "racka frame info" 1fr / 1fr auto 1fr;
+  /* the thread loops .175 of a frame width outside the picture: the gap keeps it off the type */
+  column-gap: calc(var(--fh) * .118); padding: clamp(4.25rem, 10svh, 6.75rem) var(--gutter) clamp(1.75rem, 6svh, 3.75rem);
+}
+.toile__draft { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; z-index: -2; fill: none; stroke: var(--plum); stroke-width: 1.2; opacity: .17; }
+.toile__draft-dash { stroke-dasharray: 9 7; }
+.toile__flood { position: absolute; inset: 0; z-index: -3; background: var(--petal); clip-path: circle(0% at 50% 50%); }
+
+.toile__head { grid-area: head; }
+.toile__title { font-size: var(--title); margin-left: -.04em; }
+.toile__word { display: block; overflow: clip; padding: 0 .06em .2em; margin: 0 -.06em -.2em; }
+.toile__word > span { display: block; }
+.toile__story { max-width: 36ch; margin-top: 1.3em; text-wrap: pretty; }
+
+.toile__frame { grid-area: frame; align-self: center; position: relative; z-index: 2; height: var(--fh); aspect-ratio: 9 / 16; }
+.toile__layers, .toile__layer { position: absolute; inset: 0; overflow: hidden; }
+.toile__layer + .toile__layer { clip-path: polygon(0 0, 100% 0, 100% 0, 0 0); }
+.toile__layer img, .toile__still img { width: 100%; height: 100%; object-fit: cover; }
+/* crops chosen so the shoulder wing and the waist fall on the same height in every stage */
+.toile__crop--sk1 img { object-position: 0 50%; }
+.toile__crop--il1 img { object-position: 47% 50%; }
+.toile__crop--dr2 img { object-position: 50% 14%; }
+.toile__crop--d3 img { object-position: 50% 36%; }
+
+.toile__sew { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; overflow: visible; pointer-events: none; }
+.toile__stitch, .toile__under, .toile__glint, .toile__loose, .toile__lip { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.toile__stitch { stroke: var(--thread); stroke-width: 4; stroke-dasharray: 18 13; }
+.toile__under { stroke: var(--plum); stroke-opacity: .4; stroke-width: 4; stroke-dasharray: 18 13; }
+.toile__glint { stroke: #fff; stroke-opacity: .4; stroke-width: 1; stroke-dasharray: 18 13; }
+.toile__loose { stroke: var(--thread); stroke-width: 2.6; }
+.toile__lip--cloth { stroke: var(--calico); stroke-width: 4; stroke-linejoin: miter; }
+.toile__lip--shade { stroke: var(--plum); stroke-opacity: .24; stroke-width: 11; }
+
+/* waiting pieces */
+.toile__rack { display: flex; gap: clamp(.625rem, 1.6vw, 1.75rem); }
+.toile__rack--a { grid-area: racka; align-self: end; }
+.toile__rack--b { grid-area: rackb; justify-content: flex-end; }
+.toile__piece { position: relative; width: min(12vw, 23svh); }
+.toile__piece svg { width: 100%; height: auto; overflow: visible; transition: transform .6s var(--ease); }
+.toile__piece--sk1 svg { transform: rotate(-3deg); }
+.toile__piece--il1 svg { transform: translateY(-9%) rotate(4deg); }
+.toile__piece--dr2 svg { transform: translateY(9%) rotate(-5deg); }
+.toile__piece--d3 svg { transform: rotate(3deg); }
+@media (hover: hover) { .toile__piece:hover svg { transform: translateY(-3%) rotate(0deg); } }
+.toile__piece-paper { fill: #fff; fill-opacity: .42; }
+.toile__piece path { vector-effect: non-scaling-stroke; }
+.toile__piece-cut, .toile__piece-seam, .toile__piece-grain, .toile__piece-notch { fill: none; stroke: var(--plum); stroke-width: 1.4; }
+.toile__piece-seam { stroke: #fff; stroke-dasharray: 5 4; transition: stroke .5s; }
+.toile__piece-notch { stroke-width: 2.4; }
+.toile__piece-grain { opacity: .6; }
+.toile__piece-pic { transform-box: fill-box; transform-origin: 50% 50%; transition: transform .8s var(--ease), opacity .45s; }
+.is-used .toile__piece-pic { opacity: 0; transform: scale(.82) translateY(8%); }
+.is-used .toile__piece-seam { stroke: var(--plum); }
+.toile__pin path { stroke: var(--plum); stroke-width: 1.6; }
+.toile__pin circle { fill: var(--plum); stroke: var(--calico); stroke-width: 1.5; }
+
+/* stage name and note */
+.toile__info { grid-area: info; align-self: end; }
+.toile__names { display: grid; font-size: var(--name); line-height: 1; margin-left: -.03em; }
+.toile__names p { grid-area: 1 / 1; overflow: clip; white-space: nowrap; padding-bottom: .24em; }
+.toile__names span { display: inline-block; transform: translateY(130%); transition: transform .75s var(--ease); transition-delay: calc(var(--i) * 18ms); }
+.toile__names .is-past span { transform: translateY(-130%); }
+.toile__names .is-on span { transform: none; }
+.toile__notes { display: grid; margin: 0 0 1.5rem; max-width: 34ch; }
+.toile__notes p { grid-area: 1 / 1; opacity: 0; transform: translateY(.625rem); transition: opacity .25s, transform .6s var(--ease); text-wrap: pretty; }
+.toile__notes .is-on { opacity: 1; transform: none; transition-delay: .2s; }
+.toile__still { display: none; }
+
+@media (max-height: 820px) { .toile__story { display: none; } }
+
+/* narrow or upright screens: title above, pieces beside the frame, note below */
+@media (max-width: 999px), (max-aspect-ratio: 11/9) {
+  .toile__stage {
+    --side: clamp(3.5rem, 16vw, 9.375rem);
+    --fw: min(calc((100svh - var(--title) * 2.1 - var(--name) * 1.3 - 12.25rem) * .5625), calc(100vw - var(--gutter) * 2 - var(--side) * 2));
+    --title: clamp(2.6rem, 12vw, 6.4rem); --name: clamp(2rem, 9.4vw, 4.6rem);
+    grid-template: "head head head" auto "racka frame rackb" 1fr "info info info" auto / 1fr auto 1fr;
+    column-gap: 0; row-gap: .875rem; padding: 4rem var(--gutter) 1.125rem;
+  }
+  .toile__title { line-height: .94; }
+  .toile__word { display: inline-block; margin-right: .14em; vertical-align: top; }
+  .toile__story { display: none; }
+  .toile__frame { height: auto; width: var(--fw); }
+  .toile__rack { flex-direction: column; justify-content: space-evenly; align-self: center; height: calc(var(--fw) * 1.6); gap: 0; }
+  .toile__rack--a { align-items: flex-start; }
+  .toile__rack--b { align-items: flex-end; }
+  .toile__piece { width: calc(var(--side) - .625rem); }
+  .toile__piece-cut, .toile__piece-seam { stroke-width: .9; }
+  .toile__piece-notch { stroke-width: 1.4; }
+  .toile__info { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: .75rem; }
+  .toile__open { white-space: nowrap; grid-area: 1 / 2; padding: 0 1em; font-size: .9375rem; }
+  .toile__notes { grid-column: 1 / -1; margin: 2px 0 0; max-width: 52ch; font-size: .9375rem; line-height: 1.4; min-height: 4.2em; }
+  .toile__frame .toile__stitch, .toile__frame .toile__under { stroke-width: 6; }
+  .toile__frame .toile__loose { stroke-width: 4.5; }
+}
+/* landscape phones and small landscape windows: keep the frame, drop the waiting pieces */
+@media (max-width: 999px) and (min-aspect-ratio: 5/6), (max-height: 520px) and (min-aspect-ratio: 11/9) {
+  .toile__stage {
+    --fw: min(calc((100svh - 4.75rem) * .5625), 34vw); --title: min(6.6vw, 15svh); --name: min(5vw, 14svh);
+    grid-template: "head frame info" 1fr / 1fr auto 1fr; column-gap: 7vw; padding: 3.5rem var(--gutter) 1.25rem;
+  }
+  .toile__word { display: block; margin-right: -.06em; }
+  .toile__rack { display: none; }
+  .toile__info { display: block; }
+  .toile__notes { margin-bottom: .75rem; }
+}
+
+/* ---------- leaf dress ---------- */
+.toile__leaf {
+  position: relative; background: var(--calico);
+  display: grid; grid-template-columns: 1fr minmax(0, min(34vw, 33.75rem)) minmax(0, .72fr); column-gap: clamp(2rem, 5vw, 6.5rem); align-items: end;
+  padding: clamp(6rem, 12vw, 11.875rem) var(--gutter) clamp(6.875rem, 13vw, 12.5rem);
+}
+/* pinked top edge, seen only once the ground above has taken colour */
+.toile__leaf::before { content: ''; position: absolute; z-index: 1; left: 0; right: 0; top: -.6875rem; height: .75rem; background: conic-gradient(from 135deg at 50% 0, var(--calico) 90deg, transparent 0) 50% 0 / 1.5rem .75rem repeat-x; }
+.toile__leaf-text { align-self: start; position: sticky; top: 18svh; }
+.toile__leaf-title { font-size: clamp(4rem, 11.4vw, 12rem); line-height: .86; margin-left: -.04em; }
+.toile__leaf-text .lede { margin: 1.7em 0 1.8em; max-width: 34ch; }
+.toile__cmp { position: relative; aspect-ratio: 3 / 5; cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.toile__cmp-pics, .toile__cmp-b { position: absolute; inset: 0; overflow: hidden; }
+.toile__cmp-b { background: var(--moss); }
+.toile__cmp img { position: absolute; max-width: none; pointer-events: none; }
+/* both dresses scaled so the V of the neck and the hem fall on the same points */
+.toile__cmp-a { width: 100%; height: auto; left: 0; top: 0; }
+.toile__cmp-b img { width: 141%; height: auto; left: -27.5%; top: -24.5%; }
+.toile__cmp-seam { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.toile__knob { position: absolute; top: 58%; width: 4rem; height: 4rem; margin: -2rem 0 0 -2rem; border-radius: 50%; cursor: grab; touch-action: none; }
+.toile__knob:active { cursor: grabbing; }
+.toile__knob svg { transition: transform .4s var(--ease); }
+@media (hover: hover) { .toile__cmp:hover .toile__knob svg { transform: rotate(45deg); } }
+.toile__knob-rim { fill: var(--calico); stroke: var(--plum); stroke-width: 1.5; }
+.toile__knob-dish { fill: #fbf8f1; stroke: var(--plum); stroke-opacity: .35; }
+.toile__knob-hole { fill: var(--plum); }
+.toile__knob-thread { stroke: var(--thread); stroke-width: 3.4; stroke-linecap: round; }
+.toile__cmp-cap { display: flex; justify-content: space-between; margin-top: .875rem; font-weight: 550; }
+.toile__samples { position: relative; align-self: end; padding-bottom: 12%; }
+.toile__capsule { position: relative; border-radius: 999px; overflow: hidden; }
+.toile__capsule img { position: absolute; max-width: none; height: auto; }
+.toile__capsule--big { width: min(100%, 16.25rem); aspect-ratio: 5 / 11; }
+.toile__capsule--big img { width: 190%; left: -73%; top: -4%; }
+.toile__capsule--small { position: absolute; width: 38%; max-width: 6.5rem; aspect-ratio: 5 / 12; right: 0; top: -14%; transform: rotate(14deg); }
+.toile__capsule--small img { width: 400%; left: -285%; top: -108%; }
+.toile__samples figcaption { margin-top: 1.125rem; max-width: 24ch; }
+
+@media (max-width: 899px) {
+  .toile__leaf { grid-template-columns: 1fr; row-gap: 3rem; }
+  .toile__leaf-text { position: static; }
+  .toile__leaf-title { font-size: clamp(4rem, 23vw, 10rem); }
+  .toile__compare { width: min(100%, 32.5rem); justify-self: center; }
+  .toile__samples { display: grid; grid-template-columns: auto 1fr; column-gap: 1.5rem; align-items: end; padding: 3.75rem 0 0; }
+  .toile__capsule--big { width: min(48vw, 15.625rem); }
+  .toile__capsule--small { width: 23vw; right: 6%; top: 3.75rem; }
+}
+
+/* ---------- reduced motion: the four stages side by side ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .toile__track { height: auto; }
+  .toile__leaf::before, .toile__draft { display: none; }
+  .toile__stage { position: relative; height: auto; display: grid; grid-template: "head" auto "still" auto "info" auto / minmax(0, 1fr); row-gap: 3rem; padding: clamp(5.5rem, 13vw, 11.25rem) var(--gutter) 0; }
+  .toile__rack, .toile__frame, .toile__names, .toile__notes, .toile__flood, .toile__list { display: none; }
+  .toile__title { font-size: clamp(2.75rem, 7.4vw, 7.5rem); }
+  .toile__word { display: inline-block; margin-right: .14em; vertical-align: top; }
+  .toile__story, .toile__info { display: block; }
+  .toile__still { grid-area: still; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem clamp(.75rem, 2vw, 2rem); }
+  .toile__still div { aspect-ratio: 9 / 16; margin-bottom: 1rem; overflow: hidden; }
+  .toile__still p { margin-top: .375rem; text-wrap: pretty; }
+  .toile__knob svg { transition: none; }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 899px) { .toile__still { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 359px) { .toile__stage { --name: 1.5rem; } .toile__open { padding: 0 .8em; font-size: .875rem; } }
+/* phones and small windows held sideways: the comparison stands beside its text and fits the height */
+@media (max-width: 899px) and (min-aspect-ratio: 5/6) {
+  .toile__stage { column-gap: 5vw; }
+  .toile__open { padding: 0 .9em; font-size: .875rem; }
+  .toile__leaf { grid-template-columns: minmax(0, 1fr) auto; column-gap: 6vw; align-items: center; }
+  .toile__leaf-title { font-size: clamp(3.5rem, 11.4vw, 7rem); }
+  .toile__compare { width: clamp(11.25rem, 56svh, 42vw); }
+  .toile__samples { grid-column: 1 / -1; }
+}

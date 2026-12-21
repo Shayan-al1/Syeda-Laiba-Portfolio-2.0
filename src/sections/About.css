@@ -1,0 +1,30 @@
+.about { background: var(--petal); color: var(--plum); overflow: clip; }
+.about-text { font-size: clamp(2.1rem, 5.5vw, 7rem); line-height: 1.06; text-wrap: wrap; }
+.about-text::after { content: ''; display: block; clear: both; }
+.about-said + .about-said { margin-top: .3em; }
+.about-swatch { overflow: hidden; aspect-ratio: 4 / 5; }
+.about-swatch img { width: 100%; height: auto; }
+.about-swatch-a { float: right; width: clamp(12.5rem, 27vw, 33.75rem); margin: .28em 0 .3em .5em; }
+.about-sewn { display: grid; grid-template-columns: repeat(12, 1fr); align-items: center; margin-top: clamp(4.5rem, 10vw, 10rem); }
+.about-swatch-b { grid-area: 1 / 2 / 2 / 6; width: 100%; max-width: 36.25rem; }
+.about-label { grid-area: 1 / 5 / 2 / 12; position: relative; padding: clamp(2.5rem, 4.4vw, 4.5rem) clamp(1.75rem, 4.4vw, 4.5rem); color: var(--plum);
+  background: linear-gradient(102deg, #fff 0 18%, #f3eff6 31%, #fff 44%, #fff 62%, #f0ecf4 78%, #fff 90%);
+  transform: rotate(-2.5deg); }
+/* folded, heat-cut ends of a woven label */
+.about-label::before, .about-label::after { content: ''; position: absolute; left: 0; right: 0; height: 1px; background: rgb(43 15 46 / .16); }
+.about-label::before { top: .875rem; } .about-label::after { bottom: .875rem; }
+.about-label-name { font-size: clamp(2.1rem, 4.6vw, 5rem); line-height: 1; }
+.about-label-rows { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem clamp(1.5rem, 4vw, 4rem); margin-top: clamp(1.5rem, 2.6vw, 2.5rem); padding-top: clamp(1.25rem, 2vw, 1.875rem); border-top: 1.5px solid var(--plum); font-size: 1.05rem; line-height: 1.5; }
+.about-label-rows h3 { font: 650 1.05rem/1.5 var(--sans); margin-bottom: .35em; }
+.about-corner { position: absolute; width: 2.5rem; height: 2.5rem; color: var(--thread); z-index: 1; }
+.about-corner-tl { top: -.75rem; left: -.75rem; } .about-corner-br { bottom: -.75rem; right: -.75rem; }
+.about-corner-tr { top: -.75rem; right: -.75rem; transform: scaleX(-1); } .about-corner-bl { bottom: -.75rem; left: -.75rem; transform: scaleX(-1); }
+@media (max-width: 767px) {
+  .about-text { font-size: clamp(2rem, 9.4vw, 3.6rem); }
+  .about-swatch-a { float: none; width: 68%; margin: .7em 0 .7em auto; }
+  .about-sewn { display: block; }
+  .about-swatch-b { width: 74%; }
+  .about-label { margin: -5.25rem .375rem 0; padding: 2.75rem 1.625rem; }
+}
+@media (max-width: 479px) { .about-label-rows { grid-template-columns: 1fr; gap: 1.5rem; } }
+@media (prefers-reduced-motion: reduce) { .about-swatch img { transform: translateY(-12%); } }
