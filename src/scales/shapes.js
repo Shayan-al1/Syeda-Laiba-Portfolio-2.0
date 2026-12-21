@@ -112,7 +112,8 @@ export function mothShape(N) {
 
 export async function dressShape(url, N, cropped, height = 8.7) {
   const im = new Image(); im.src = url; await im.decode();
-  const W = Math.round(im.naturalWidth * .7), H = Math.round(im.naturalHeight * .7);
+  const f = im.naturalHeight > 2000 ? .35 : .7; // d2/d3 ship at 2x for a sharp photo; trace them at the old size so the scales match
+  const W = Math.round(im.naturalWidth * f), H = Math.round(im.naturalHeight * f);
   const g = canvas(W, H); g.drawImage(im, 0, 0, W, H);
   const { data } = g.getImageData(0, 0, W, H), k = height / H, ext = [];
   for (let y = 0; y < H; y++) {

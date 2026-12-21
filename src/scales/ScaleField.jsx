@@ -36,7 +36,7 @@ export default function ScaleField() {
     let renderer;
     try { renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'high-performance' }); }
     catch { stage.webgl = false; return; }
-    renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.5 : 1.75));
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); // lower caps left the dress photos soft on phones
     const dom = renderer.domElement; el.appendChild(dom);
     const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(28, 1, 1, 60), group = new THREE.Group();
     cam.position.z = 5 / Math.tan((14 * Math.PI) / 180); scene.add(group);
@@ -68,6 +68,7 @@ export default function ScaleField() {
         const cropped = i < 2; // leaf and wing are traced all the way round
         const s = await dressShape(await blobUrl(cut(keys[i])), N, cropped); if (dead) return;
         const t = await new THREE.TextureLoader().loadAsync(await blobUrl(cut(keys[i]))); if (dead) { t.dispose(); return; }
+        t.anisotropy = renderer.capabilities.getMaxAnisotropy();
         const m = new THREE.ShaderMaterial({ uniforms: { map: val(t), uShow: val(0), uAspect: val(s.aspect), uFade: val(cropped ? 1 : 0) }, vertexShader: photoVert, fragmentShader: photoFrag, transparent: true, depthWrite: false });
         const g = new THREE.PlaneGeometry(s.height * s.aspect, s.height), p = new THREE.Mesh(g, m);
         p.visible = false; group.add(p); trash.push(t, m, g);
