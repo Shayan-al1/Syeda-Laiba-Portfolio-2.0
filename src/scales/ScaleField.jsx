@@ -62,11 +62,11 @@ export default function ScaleField() {
     shapes[0] = tex(mothShape(N)); shapes[0].hi += 1.1; // the wings rise as they beat
     shapes[DUST] = tex(dustShape(N));
     (async () => {
-      const keys = ['d3', 'd2', 'leaf', 'wing'];
+      const keys = ['d3', 'd2', 'leaf', 'wing'], trace = [805, 805, 1239, 1355];
       for (let i = 0; i < 4; i++) {
         await new Promise((r) => setTimeout(r, 30));
         const cropped = i < 2; // leaf and wing are traced all the way round
-        const s = await dressShape(await blobUrl(cut(keys[i])), N, cropped); if (dead) return;
+        const s = await dressShape(await blobUrl(cut(keys[i])), N, cropped, trace[i]); if (dead) return;
         const t = await new THREE.TextureLoader().loadAsync(await blobUrl(cut(keys[i]))); if (dead) { t.dispose(); return; }
         t.anisotropy = renderer.capabilities.getMaxAnisotropy();
         const m = new THREE.ShaderMaterial({ uniforms: { map: val(t), uShow: val(0), uAspect: val(s.aspect), uFade: val(cropped ? 1 : 0) }, vertexShader: photoVert, fragmentShader: photoFrag, transparent: true, depthWrite: false });
