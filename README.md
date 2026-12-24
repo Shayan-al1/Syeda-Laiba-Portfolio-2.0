@@ -1,6 +1,23 @@
-# Syeda Laiba Raza: portfolio
+# Syeda Laiba Raza: portfolio 2.0
 
-React 19, Vite 8, GSAP, Three.js, Lenis. A static site: no server, database or keys.
+An interactive portfolio for fashion designer Syeda Laiba Raza, covering her collection, draping, prototypes, ethnic wear, illustrations and textiles. The site is built around the way she works, so visitors can follow a dress from sketch to finished piece.
+
+**Live site:** [syeda-laiba-portfolio.vercel.app](https://syeda-laiba-portfolio.vercel.app)
+
+## Highlights
+
+- **Moth-scale dresses:** thousands of WebGL scales form a moth, then the dresses of the collection
+- **From sketch to dress:** a sewing-line sequence follows the Moth's Wings look through each stage
+- **Draping you can turn:** garments on the dress form rotate using real photos
+- **Moving cloth:** her prints shown on simulated fabric
+- **Worktable archive:** a draggable table of pieces, filtered by type, with a column layout on touch screens
+- **Accessibility:** reduced-motion support
+
+## Tech stack
+
+React 19, Vite 8, Three.js, GSAP and Lenis. A static site: no server, database or keys.
+
+Designed and built by [Shayan Ali](https://shayan-ali-seven.vercel.app/).
 
 ## Put it on Vercel
 
